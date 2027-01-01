@@ -10,7 +10,8 @@ import { SearchField } from "../ui/search-field";
 
 type NavBarProps = {
   links: Array<{ href: string; label: string; current?: boolean }>;
-  searchAction: string;
+  /** Leave out on pages with a hero search. */
+  searchAction?: string;
   userName: string;
   /** Position it here, for example "sticky top-4 z-40". */
   className?: string;
@@ -46,7 +47,9 @@ export function NavBar({ links, searchAction, userName, className }: NavBarProps
         </nav>
       </div>
       <div className="flex min-w-0 items-center gap-2">
-        <SearchField size="compact" action={searchAction} className="min-w-0 shrink" />
+        {searchAction && (
+          <SearchField size="compact" action={searchAction} className="min-w-0 shrink" />
+        )}
         <IconButton aria-label="Notifications">
           <Icon icon={Bell} size={18} />
         </IconButton>

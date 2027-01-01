@@ -1,4 +1,4 @@
-import { Clock, Layers } from "lucide-react";
+import { ChartNoAxesColumnIncreasing, Clock, Layers } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -15,9 +15,11 @@ type CourseCardProps = {
   /** Display text, such as "6h 40m". */
   duration: string;
   moduleCount: number;
-  instructorName: string;
+  /** Display text, such as "Beginner". */
+  level?: string;
+  instructorName?: string;
   /** Display text, such as "$49". */
-  price: string;
+  price?: string;
   popular?: boolean;
   /** Set once the learner has started the course. */
   progress?: { completed: number; total: number };
@@ -33,6 +35,7 @@ export function CourseCard({
   summary,
   duration,
   moduleCount,
+  level,
   instructorName,
   price,
   popular = false,
@@ -66,6 +69,12 @@ export function CourseCard({
           <p className="line-clamp-2 text-callout text-secondary">{summary}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-footnote text-secondary">
+          {level && (
+            <span className="flex items-center gap-1">
+              <Icon icon={ChartNoAxesColumnIncreasing} size={14} />
+              {level}
+            </span>
+          )}
           <span className="flex items-center gap-1">
             <Icon icon={Layers} size={14} />
             {moduleCount} {moduleCount === 1 ? "module" : "modules"}
@@ -76,13 +85,17 @@ export function CourseCard({
           </span>
         </div>
         {progress && <LessonProgress {...progress} />}
-        <div className="mt-auto flex items-center justify-between gap-3">
-          <span className="flex min-w-0 items-center gap-2 text-footnote">
-            <Avatar name={instructorName} size="sm" decorative />
-            <span className="truncate">{instructorName}</span>
-          </span>
-          <span className="text-label">{price}</span>
-        </div>
+        {(instructorName || price) && (
+          <div className="mt-auto flex items-center justify-between gap-3">
+            {instructorName && (
+              <span className="flex min-w-0 items-center gap-2 text-footnote">
+                <Avatar name={instructorName} size="sm" decorative />
+                <span className="truncate">{instructorName}</span>
+              </span>
+            )}
+            {price && <span className="ml-auto text-label">{price}</span>}
+          </div>
+        )}
       </div>
     </article>
   );

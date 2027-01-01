@@ -40,19 +40,21 @@ export function SearchField({
   const isCompact = size === "compact";
 
   useEffect(() => {
-    if (!isCompact) return;
-
-    function focusOnSlash(event: KeyboardEvent) {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTyping(event.target)) return;
+    function focusOnShortcut(event: KeyboardEvent) {
+      const hasCommand = event.metaKey || event.ctrlKey;
+      if (isCompact) {
+        if (event.key !== "/" || hasCommand || event.altKey || isTyping(event.target)) return;
+      } else if (event.key.toLowerCase() !== "k" || !hasCommand || event.altKey || event.shiftKey) {
+        return;
+      }
       // Hidden fields, such as the desktop nav on mobile, leave the key alone.
       if (!inputRef.current?.offsetParent) return;
       event.preventDefault();
       inputRef.current.focus();
     }
 
-    document.addEventListener("keydown", focusOnSlash);
-    return () => document.removeEventListener("keydown", focusOnSlash);
+    document.addEventListener("keydown", focusOnShortcut);
+    return () => document.removeEventListener("keydown", focusOnShortcut);
   }, [isCompact]);
 
   const input = (
@@ -63,7 +65,7 @@ export function SearchField({
       onChange={(event) => setQuery(event.target.value)}
       placeholder={placeholder}
       aria-label={label}
-      aria-keyshortcuts={isCompact ? "/" : undefined}
+      aria-keyshortcuts={isCompact ? "/" : "Meta+K Control+K"}
       autoComplete="off"
       enterKeyHint="search"
       required
@@ -121,13 +123,22 @@ export function SearchField({
       >
         <Icon icon={Search} size={20} className="text-secondary" />
         {input}
-        <button
-          type="submit"
-          aria-label="Search"
-          className="hit-area focus-ring flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent transition-[background-color,scale] duration-150 hover:bg-accent-hover active:scale-[0.97] active:bg-accent-pressed active:duration-100 motion-reduce:active:scale-100"
-        >
-          <Icon icon={ArrowRight} size={18} />
-        </button>
+        {query ? (
+          <button
+            type="submit"
+            aria-label="Search"
+            className="hit-area focus-ring flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent transition-[background-color,scale] duration-150 hover:bg-accent-hover active:scale-[0.97] active:bg-accent-pressed active:duration-100 motion-reduce:active:scale-100"
+          >
+            <Icon icon={ArrowRight} size={18} />
+          </button>
+        ) : (
+          <kbd
+            aria-hidden
+            className="mr-2 hidden h-7 items-center rounded-full bg-hover px-2.5 font-sans text-caption text-secondary md:flex"
+          >
+            ⌘K
+          </kbd>
+        )}
       </Form>
     </Glass>
   );

@@ -8,16 +8,6 @@ export function formatCourseDuration(totalSeconds: number) {
   return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}m`;
 }
 
-/** Prices are in US dollars: 99 -> "$99", 49.5 -> "$49.50", 0 -> "Free". */
-export function formatPrice(price: number) {
-  if (price === 0) return "Free";
-  return price.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
-  });
-}
-
 /** "beginner" -> "Beginner". */
 export function formatLevel(level: string) {
   return level.charAt(0).toUpperCase() + level.slice(1);

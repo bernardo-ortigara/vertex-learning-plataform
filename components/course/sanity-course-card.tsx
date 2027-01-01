@@ -1,11 +1,11 @@
-import { formatCourseDuration, formatLevel, formatPrice } from "@/lib/format-course";
+import { formatCourseDuration, formatLevel } from "@/lib/format-course";
 import type { COURSES_QUERY_RESULT } from "@/sanity.types";
 import { SanityImage } from "../ui/sanity-image";
 import { CourseCard } from "./course-card";
 
 type SanityCourseCardProps = {
   course: COURSES_QUERY_RESULT[number];
-  /** Adds the instructor, price and Popular badge. */
+  /** Adds the instructor and Popular badge. */
   detailed?: boolean;
   headingLevel?: "h2" | "h3";
 };
@@ -26,7 +26,6 @@ export function SanityCourseCard({
       moduleCount={course.moduleCount}
       duration={formatCourseDuration(course.durationSeconds)}
       instructorName={detailed ? course.instructor.name : undefined}
-      price={detailed ? formatPrice(course.price) : undefined}
       popular={detailed && course.popular}
       cover={
         course.coverImage?.asset && (

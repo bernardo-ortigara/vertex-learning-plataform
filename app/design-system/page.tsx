@@ -85,7 +85,6 @@ const course = {
   duration: "6h 40m",
   moduleCount: 8,
   instructorName: "Maya Lindqvist",
-  price: "$49",
 };
 
 const typeStyles = [

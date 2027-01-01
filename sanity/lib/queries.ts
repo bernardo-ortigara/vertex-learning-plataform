@@ -11,7 +11,6 @@ const courseCardFields = /* groq */ `
   summary,
   coverImage,
   level,
-  price,
   "popular": coalesce(popular, false),
   studentCount,
   "category": category->{ title, "slug": slug.current },

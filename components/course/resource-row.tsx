@@ -7,7 +7,7 @@ type ResourceRowProps = {
   href: string;
   type: keyof typeof typeIcons;
   title: string;
-  description: string;
+  description?: string;
 };
 
 /** Opens the resource in a new tab. */
@@ -24,7 +24,7 @@ export function ResourceRow({ href, type, title, description }: ResourceRowProps
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-label">{title}</span>
-        <span className="text-footnote text-secondary">{description}</span>
+        {description && <span className="text-footnote text-secondary">{description}</span>}
       </span>
       <span className="sr-only">(opens in a new tab)</span>
       <Icon icon={ChevronRight} size={16} className="text-secondary" />

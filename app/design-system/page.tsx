@@ -275,14 +275,14 @@ export default function DesignSystemPage() {
                 { href: "#", label: "My Learning" },
               ]}
               searchAction="/design-system"
-              userName="Maya Lindqvist"
+              account={<Avatar name="Maya Lindqvist" />}
             />
           </Stage>
         </div>
         <div className="mx-auto w-full max-w-97.5">
           <Stage>
             <div className="flex flex-col gap-6">
-              <MobileTopBar userName="Maya Lindqvist" />
+              <MobileTopBar account={<Avatar name="Maya Lindqvist" />} />
               <MobileTabBar
                 items={[
                   { href: "#", label: "Catalog", icon: <Icon icon={Layers} size={22} />, current: true },

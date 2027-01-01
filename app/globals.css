@@ -1,26 +1,358 @@
 @import "tailwindcss";
 
+/*
+ * Vertex design tokens. Figma is the source of truth:
+ * change the variable there first, then here. See design/design-system.md.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Primitives. Never use these directly in components. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f7;
+  --neutral-200: #e8e8ed;
+  --neutral-300: #d2d2d7;
+  --neutral-400: #aeaeb2;
+  --neutral-500: #86868b;
+  --neutral-600: #636366;
+  --neutral-700: #48484a;
+  --neutral-800: #2c2c2e;
+  --neutral-900: #1c1c1e;
+  --neutral-950: #121214;
+  --neutral-1000: #000000;
+
+  --alpha-black-4: rgb(0 0 0 / 0.04);
+  --alpha-black-8: rgb(0 0 0 / 0.08);
+  --alpha-black-12: rgb(0 0 0 / 0.12);
+  --alpha-black-16: rgb(0 0 0 / 0.16);
+  --alpha-black-24: rgb(0 0 0 / 0.24);
+  --alpha-black-32: rgb(0 0 0 / 0.32);
+  --alpha-black-56: rgb(0 0 0 / 0.56);
+  --alpha-white-0: rgb(255 255 255 / 0);
+  --alpha-white-6: rgb(255 255 255 / 0.06);
+  --alpha-white-10: rgb(255 255 255 / 0.1);
+  --alpha-white-16: rgb(255 255 255 / 0.16);
+  --alpha-white-24: rgb(255 255 255 / 0.24);
+  --alpha-white-40: rgb(255 255 255 / 0.4);
+  --alpha-white-56: rgb(255 255 255 / 0.56);
+  --alpha-white-72: rgb(255 255 255 / 0.72);
+  --alpha-white-85: rgb(255 255 255 / 0.85);
+  --alpha-ink-28: rgb(28 28 30 / 0.28);
+  --alpha-ink-56: rgb(28 28 30 / 0.56);
+  --alpha-ink-80: rgb(28 28 30 / 0.8);
+  --alpha-blue-12: rgb(0 113 227 / 0.12);
+  --alpha-blue-light-12: rgb(41 151 255 / 0.12);
+
+  --blue-100: #cfe5ff;
+  --blue-400: #2997ff;
+  --blue-500: #0071e3;
+  --blue-600: #0066cc;
+  --blue-700: #0055b0;
+  --blue-900: #0a2f5c;
+
+  --green-light: #1a7f37;
+  --green-dark: #4cd964;
+  --red-light: #d70015;
+  --red-dark: #ff6961;
+  --amber-light: #8f5a00;
+  --amber-dark: #ffd426;
+
+  --control-sm: 1.75rem;
+  --control-md: 2.25rem;
+  --control-lg: 2.75rem;
+  --control-xl: 3.5rem;
 }
 
+/* Semantic colors, light */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: var(--neutral-100);
+  --bg-surface: var(--neutral-0);
+  --bg-sunken: var(--neutral-200);
+  --bg-hover: var(--alpha-black-4);
+  --bg-pressed: var(--alpha-black-8);
+  --bg-scrim: var(--alpha-black-32);
+
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-disabled: var(--neutral-400);
+  --text-on-accent: var(--neutral-0);
+  --text-on-media: var(--neutral-0);
+  --text-accent: var(--blue-600);
+
+  --accent-default: var(--blue-500);
+  --accent-hover: var(--blue-600);
+  --accent-pressed: var(--blue-700);
+  --accent-subtle: var(--alpha-blue-12);
+
+  --border-subtle: var(--alpha-black-8);
+  --border-strong: var(--alpha-black-16);
+  --border-focus: var(--blue-500);
+  --border-focus-gap: var(--neutral-100);
+
+  --glass-clear: var(--alpha-white-24);
+  --glass-regular: var(--alpha-white-56);
+  --glass-thick: var(--alpha-white-85);
+  --glass-media: var(--alpha-black-56);
+  --glass-selected: var(--alpha-white-85);
+  --glass-rim: var(--alpha-white-85);
+
+  --shadow-hairline: var(--alpha-black-8);
+  --shadow-soft: var(--alpha-black-8);
+  --shadow-deep: var(--alpha-black-16);
+
+  --status-success: var(--green-light);
+  --status-danger: var(--red-light);
+  --status-warning: var(--amber-light);
+
+  --backdrop-soft: var(--neutral-200);
+  --backdrop-strong: var(--neutral-300);
+  --backdrop-accent: var(--blue-100);
+}
+
+/* Semantic colors, dark */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--neutral-1000);
+  --bg-surface: var(--neutral-900);
+  --bg-sunken: var(--neutral-800);
+  --bg-hover: var(--alpha-white-6);
+  --bg-pressed: var(--alpha-white-10);
+  --bg-scrim: var(--alpha-black-56);
+
+  --text-primary: var(--neutral-100);
+  --text-secondary: var(--neutral-400);
+  --text-disabled: var(--neutral-600);
+  --text-accent: var(--blue-400);
+
+  --accent-subtle: var(--alpha-blue-light-12);
+
+  --border-subtle: var(--alpha-white-10);
+  --border-strong: var(--alpha-white-24);
+  --border-focus: var(--blue-400);
+  --border-focus-gap: var(--neutral-1000);
+
+  --glass-clear: var(--alpha-ink-28);
+  --glass-regular: var(--alpha-ink-56);
+  --glass-thick: var(--alpha-ink-80);
+  --glass-selected: var(--alpha-white-16);
+  --glass-rim: var(--alpha-white-24);
+
+  --shadow-hairline: var(--alpha-white-0);
+  --shadow-soft: var(--alpha-black-32);
+  --shadow-deep: var(--alpha-black-56);
+
+  --status-success: var(--green-dark);
+  --status-danger: var(--red-dark);
+  --status-warning: var(--amber-dark);
+
+  --backdrop-soft: var(--neutral-800);
+  --backdrop-strong: var(--neutral-700);
+  --backdrop-accent: var(--blue-900);
+}
+
+/* Tailwind's default palette, type scale, radii and shadows are off, so only Vertex tokens exist. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --background-color-canvas: var(--bg-canvas);
+  --background-color-surface: var(--bg-surface);
+  --background-color-sunken: var(--bg-sunken);
+  --background-color-hover: var(--bg-hover);
+  --background-color-pressed: var(--bg-pressed);
+  --background-color-scrim: var(--bg-scrim);
+  --background-color-accent: var(--accent-default);
+  --background-color-accent-hover: var(--accent-hover);
+  --background-color-accent-pressed: var(--accent-pressed);
+  --background-color-accent-subtle: var(--accent-subtle);
+  --background-color-glass-selected: var(--glass-selected);
+  --background-color-backdrop-soft: var(--backdrop-soft);
+  --background-color-backdrop-strong: var(--backdrop-strong);
+  --background-color-backdrop-accent: var(--backdrop-accent);
+  --background-color-grabber: var(--text-disabled);
+
+  --text-color-primary: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+  --text-color-disabled: var(--text-disabled);
+  --text-color-on-accent: var(--text-on-accent);
+  --text-color-on-media: var(--text-on-media);
+  --text-color-accent: var(--text-accent);
+  --text-color-accent-fill: var(--accent-default);
+  --text-color-success: var(--status-success);
+  --text-color-danger: var(--status-danger);
+  --text-color-warning: var(--status-warning);
+
+  --border-color-subtle: var(--border-subtle);
+  --border-color-strong: var(--border-strong);
+  --border-color-glass-rim: var(--glass-rim);
+  --border-color-danger: var(--status-danger);
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.75rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-title-1: 2.5rem;
+  --text-title-1--line-height: 2.75rem;
+  --text-title-1--letter-spacing: -0.025em;
+  --text-title-1--font-weight: 600;
+  --text-title-2: 1.75rem;
+  --text-title-2--line-height: 2.125rem;
+  --text-title-2--letter-spacing: -0.02em;
+  --text-title-2--font-weight: 600;
+  --text-title-3: 1.25rem;
+  --text-title-3--line-height: 1.625rem;
+  --text-title-3--letter-spacing: -0.012em;
+  --text-title-3--font-weight: 600;
+  --text-headline: 1rem;
+  --text-headline--line-height: 1.375rem;
+  --text-headline--letter-spacing: -0.006em;
+  --text-headline--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-body--letter-spacing: -0.003em;
+  --text-body--font-weight: 400;
+  --text-callout: 0.875rem;
+  --text-callout--line-height: 1.3125rem;
+  --text-callout--letter-spacing: 0em;
+  --text-callout--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--letter-spacing: 0em;
+  --text-label--font-weight: 500;
+  --text-footnote: 0.8125rem;
+  --text-footnote--line-height: 1.125rem;
+  --text-footnote--letter-spacing: 0.001em;
+  --text-footnote--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.004em;
+  --text-caption--font-weight: 500;
+  /* Pair with font-mono. */
+  --text-timestamp: 0.8125rem;
+  --text-timestamp--line-height: 1.125rem;
+  --text-timestamp--letter-spacing: 0em;
+  --text-timestamp--font-weight: 500;
+
+  --shadow-raised: 0 1px 2px var(--shadow-soft), 0 8px 24px var(--shadow-soft);
+  --shadow-glass-clear: 0 0 0 0.5px var(--shadow-hairline), 0 2px 8px var(--shadow-soft);
+  --shadow-glass-regular: 0 0 0 0.5px var(--shadow-hairline), 0 4px 16px var(--shadow-soft);
+  --shadow-glass-thick:
+    0 0 0 0.5px var(--shadow-hairline), 0 24px 64px var(--shadow-deep),
+    0 4px 14px var(--shadow-soft);
+
+  /* Critically damped spring. Duration sets the response: 430ms is 0.3s, 500ms is 0.35s. */
+  --ease-spring: linear(
+    0, 0.076, 0.228, 0.391, 0.538, 0.658, 0.752, 0.823, 0.875, 0.913, 0.94, 0.959, 0.972, 0.981,
+    0.988, 0.992, 0.995, 0.997, 0.998, 0.999, 1
+  );
+  /* Damping 0.8, for the mobile sheet. 400ms is a 0.3s response. */
+  --ease-spring-sheet: linear(
+    0, 0.07, 0.223, 0.399, 0.565, 0.705, 0.813, 0.893, 0.947, 0.981, 1.001, 1.011, 1.015, 1.015,
+    1.013, 1.01, 1.008, 1.005, 1.004, 1.002, 1
+  );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme static {
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+/* Liquid React reads these. Each glass surface sets its own tint in components/ui/glass.tsx. */
+:root,
+[data-theme="dark"] {
+  --lq-text: var(--text-primary);
+  --lq-text-dim: var(--text-secondary);
+  --lq-rim-hi: var(--glass-rim);
+  --lq-rim-lo: var(--glass-rim);
+  --lq-accent: var(--accent-default);
+  --lq-danger: var(--status-danger);
+  --lq-danger-text: var(--status-danger);
+  --lq-scrim: var(--bg-scrim);
+}
+
+@layer base {
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 2px blue ring with a 2px gap, for the focused element itself. */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline-color: var(--border-focus);
+    box-shadow: 0 0 0 2px var(--border-focus-gap);
+  }
+}
+
+/* The same ring, drawn on a container whose inner control has focus. */
+@utility focus-ring-within {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:has(:focus-visible) {
+    outline-color: var(--border-focus);
+  }
+
+  & :focus-visible {
+    outline: none;
+  }
+}
+
+/* Extends the target of a 36px control to 44px without changing its look. */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+/* The refraction filter dims highlights by about a tenth, which greys light glass. This restores them. */
+[data-theme="light"] .liqui-glass--refract > .liqui-glass__tint {
+  backdrop-filter: brightness(1.12);
+}
+
+/* Glass turns into an opaque surface when the user asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --glass-clear: var(--bg-surface);
+    --glass-regular: var(--bg-surface);
+    --glass-thick: var(--bg-surface);
+    --glass-selected: var(--bg-surface);
+    --glass-media: var(--neutral-900);
+    --glass-rim: var(--border-strong);
+  }
+
+  .liqui-glass__backdrop,
+  .liqui-glass__refract {
+    display: none;
+  }
 }

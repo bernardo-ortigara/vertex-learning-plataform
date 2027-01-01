@@ -2,6 +2,7 @@
 
 import { ArrowRight, Search, X } from "lucide-react";
 import Form from "next/form";
+import posthog from "posthog-js";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { Glass } from "./glass";
@@ -38,6 +39,13 @@ export function SearchField({
   const [query, setQuery] = useState(defaultValue);
   const inputRef = useRef<HTMLInputElement>(null);
   const isCompact = size === "compact";
+
+  function captureSearch() {
+    posthog.capture("search_submitted", {
+      search_size: size,
+      query_length: query.trim().length,
+    });
+  }
 
   useEffect(() => {
     function focusOnShortcut(event: KeyboardEvent) {
@@ -81,6 +89,7 @@ export function SearchField({
       <Form
         action={action}
         role="search"
+        onSubmit={captureSearch}
         className={cn(
           "focus-ring-within flex h-(--control-md) w-70 items-center gap-2 rounded-full bg-hover px-3",
           className,
@@ -119,6 +128,7 @@ export function SearchField({
       <Form
         action={action}
         role="search"
+        onSubmit={captureSearch}
         className="-m-px flex h-(--control-xl) items-center gap-3 pr-2 pl-5"
       >
         <Icon icon={Search} size={20} className="text-secondary" />

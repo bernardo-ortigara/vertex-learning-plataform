@@ -1,11 +1,13 @@
 import { ChevronDown } from "lucide-react";
+import { formatCount } from "@/lib/format-course";
 import { Icon } from "../ui/icon";
 
 type ModuleHeaderProps = {
   /** Derived from order. */
   number: number;
   title: string;
-  completed: number;
+  /** Leave out when there is no progress to show. */
+  completed?: number;
   total: number;
 };
 
@@ -18,7 +20,7 @@ export function ModuleHeader({ number, title, completed, total }: ModuleHeaderPr
         <span className="text-headline text-primary">{title}</span>
       </span>
       <span className="text-footnote whitespace-nowrap text-secondary">
-        {completed} of {total}
+        {completed === undefined ? formatCount(total, "lesson") : `${completed} of ${total}`}
       </span>
       <Icon icon={ChevronDown} size={16} className="text-secondary" />
     </span>

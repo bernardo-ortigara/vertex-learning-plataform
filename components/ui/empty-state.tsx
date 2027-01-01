@@ -9,6 +9,8 @@ type EmptyStateProps = {
   /** Always offer a next step, such as the full catalog. */
   action: ReactNode;
   icon?: ReactNode;
+  /** Use h1 when this is the whole page. */
+  headingLevel?: "h1" | "h2";
   className?: string;
 };
 
@@ -17,6 +19,7 @@ export function EmptyState({
   description,
   action,
   icon = <Icon icon={Search} size={28} />,
+  headingLevel: Heading = "h2",
   className,
 }: EmptyStateProps) {
   return (
@@ -28,7 +31,7 @@ export function EmptyState({
     >
       <span className="text-secondary">{icon}</span>
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-title-3">{title}</h2>
+        <Heading className="text-title-3">{title}</Heading>
         <p className="text-callout text-secondary">{description}</p>
       </div>
       {action}

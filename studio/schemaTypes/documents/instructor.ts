@@ -1,5 +1,5 @@
 import { UserIcon } from "@sanity/icons/User";
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { altText } from "../objects/alt-text";
 
 export const instructor = defineType({
@@ -17,11 +17,12 @@ export const instructor = defineType({
     defineField({ name: "photo", type: "image", options: { hotspot: true }, fields: [altText] }),
     defineField({
       name: "expertise",
-      type: "string",
-      description: "One line shown under the name, such as Senior Frontend Engineer.",
-      validation: (rule) => rule.required(),
+      type: "array",
+      description: "Short topics, such as React or Web performance.",
+      of: [defineArrayMember({ type: "string" })],
+      validation: (rule) => rule.required().min(1).unique(),
     }),
     defineField({ name: "bio", type: "blockContent" }),
   ],
-  preview: { select: { title: "name", subtitle: "expertise", media: "photo" } },
+  preview: { select: { title: "name", subtitle: "expertise.0", media: "photo" } },
 });

@@ -1,9 +1,8 @@
 import { CheckmarkCircleIcon } from "@sanity/icons/CheckmarkCircle";
 import { defineField, defineType } from "sanity";
 
-export const outcome = defineType({
-  name: "outcome",
-  title: "Learning outcome",
+export const learningOutcome = defineType({
+  name: "learningOutcome",
   type: "object",
   icon: CheckmarkCircleIcon,
   fields: [
@@ -23,6 +22,7 @@ export const outcome = defineType({
           { title: "Terminal", value: "terminal" },
           { title: "Workflow", value: "workflow" },
           { title: "Sparkles", value: "sparkles" },
+          { title: "Puzzle", value: "puzzle" },
         ],
       },
       validation: (rule) => rule.required(),

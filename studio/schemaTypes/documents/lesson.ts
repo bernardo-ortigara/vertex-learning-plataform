@@ -60,14 +60,14 @@ export const lesson = defineType({
           ),
     }),
     defineField({
-      name: "poster",
+      name: "thumbnail",
       type: "image",
       group: "video",
       options: { hotspot: true },
       fields: [altText],
     }),
     defineField({
-      name: "durationSeconds",
+      name: "duration",
       title: "Duration in seconds",
       type: "number",
       group: "video",
@@ -104,5 +104,5 @@ export const lesson = defineType({
       of: [defineArrayMember({ type: "resource" })],
     }),
   ],
-  preview: { select: { title: "title", subtitle: "slug.current", media: "poster" } },
+  preview: { select: { title: "title", subtitle: "slug.current", media: "thumbnail" } },
 });

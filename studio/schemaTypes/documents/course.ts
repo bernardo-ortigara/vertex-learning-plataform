@@ -88,11 +88,11 @@ export const course = defineType({
       validation: (rule) => rule.integer().min(0),
     }),
     defineField({
-      name: "outcomes",
+      name: "learningOutcomes",
       title: "What you'll learn",
       type: "array",
       group: "marketing",
-      of: [defineArrayMember({ type: "outcome" })],
+      of: [defineArrayMember({ type: "learningOutcome" })],
     }),
     defineField({
       name: "modules",

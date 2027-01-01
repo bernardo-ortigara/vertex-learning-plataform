@@ -69,8 +69,8 @@ export type Resource = {
   url: string;
 };
 
-export type Outcome = {
-  _type: "outcome";
+export type LearningOutcome = {
+  _type: "learningOutcome";
   icon:
     | "rocket"
     | "code"
@@ -81,7 +81,8 @@ export type Outcome = {
     | "cloud"
     | "terminal"
     | "workflow"
-    | "sparkles";
+    | "sparkles"
+    | "puzzle";
   title: string;
   description: string;
 };
@@ -113,7 +114,7 @@ export type Lesson = {
   title: string;
   slug: Slug;
   videoUrl: string;
-  poster?: {
+  thumbnail?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -121,7 +122,7 @@ export type Lesson = {
     alt?: string;
     _type: "image";
   };
-  durationSeconds: number;
+  duration: number;
   freePreview?: boolean;
   studentCount?: number;
   keyPoints?: Array<string>;
@@ -193,10 +194,10 @@ export type Course = {
   price: number;
   popular?: boolean;
   studentCount?: number;
-  outcomes?: Array<
+  learningOutcomes?: Array<
     {
       _key: string;
-    } & Outcome
+    } & LearningOutcome
   >;
   modules: Array<
     {
@@ -232,7 +233,7 @@ export type Instructor = {
     alt?: string;
     _type: "image";
   };
-  expertise: string;
+  expertise: Array<string>;
   bio?: BlockContent;
 };
 
@@ -376,7 +377,7 @@ export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | BlockContent
   | Resource
-  | Outcome
+  | LearningOutcome
   | LessonReference
   | Module
   | Lesson
@@ -401,7 +402,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../sanity/lib/queries.ts
 // Variable: COURSES_QUERY
-// Query: *[_type == "course" && defined(slug.current)] | order(title asc) {      _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds),    "instructor": instructor->{ name, "slug": slug.current, photo }  }
+// Query: *[_type == "course" && defined(slug.current)] | order(title asc) {      _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->duration),    "instructor": instructor->{ name, "slug": slug.current, photo }  }
 export type COURSES_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -442,7 +443,7 @@ export type COURSES_QUERY_RESULT = Array<{
 
 // Source: ../sanity/lib/queries.ts
 // Variable: COURSE_QUERY
-// Query: *[_type == "course" && slug.current == $slug][0] {      _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds),    outcomes[]{ _key, icon, title, description },    "instructor": instructor->{   _id,  name,  "slug": slug.current,  photo,  expertise },    "modules": modules[]{   _key,  title,  summary,  "lessons": lessons[]->{    _id,    title,    "slug": slug.current,    durationSeconds,    "freePreview": coalesce(freePreview, false)  } }  }
+// Query: *[_type == "course" && slug.current == $slug][0] {      _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->duration),    learningOutcomes[]{ _key, icon, title, description },    "instructor": instructor->{   _id,  name,  "slug": slug.current,  photo,  expertise },    "modules": modules[]{   _key,  title,  summary,  "lessons": lessons[]->{    _id,    title,    "slug": slug.current,    "durationSeconds": duration,    "freePreview": coalesce(freePreview, false)  } }  }
 export type COURSE_QUERY_RESULT = {
   _id: string;
   title: string;
@@ -467,7 +468,7 @@ export type COURSE_QUERY_RESULT = {
   moduleCount: number;
   lessonCount: number;
   durationSeconds: number;
-  outcomes: Array<{
+  learningOutcomes: Array<{
     _key: string;
     icon:
       | "cloud"
@@ -475,6 +476,7 @@ export type COURSE_QUERY_RESULT = {
       | "database"
       | "gauge"
       | "layers"
+      | "puzzle"
       | "rocket"
       | "shield"
       | "sparkles"
@@ -495,7 +497,7 @@ export type COURSE_QUERY_RESULT = {
       alt?: string;
       _type: "image";
     } | null;
-    expertise: string;
+    expertise: Array<string>;
   };
   modules: Array<{
     _key: string;
@@ -513,13 +515,13 @@ export type COURSE_QUERY_RESULT = {
 
 // Source: ../sanity/lib/queries.ts
 // Variable: LESSON_QUERY
-// Query: *[_type == "lesson" && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    videoUrl,    poster,    durationSeconds,    "freePreview": coalesce(freePreview, false),    studentCount,    keyPoints,    notes,    proTip,    resources[]{ _key, type, title, description, url },    "course": *[_type == "course" && references(^._id)] | order(_createdAt asc) [0] {      _id,      title,      "slug": slug.current,      "instructor": instructor->{   _id,  name,  "slug": slug.current,  photo,  expertise },      "modules": modules[]{   _key,  title,  summary,  "lessons": lessons[]->{    _id,    title,    "slug": slug.current,    durationSeconds,    "freePreview": coalesce(freePreview, false)  } }    }  }
+// Query: *[_type == "lesson" && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    videoUrl,    thumbnail,    "durationSeconds": duration,    "freePreview": coalesce(freePreview, false),    studentCount,    keyPoints,    notes,    proTip,    resources[]{ _key, type, title, description, url },    "course": *[_type == "course" && references(^._id)] | order(_createdAt asc) [0] {      _id,      title,      "slug": slug.current,      "instructor": instructor->{   _id,  name,  "slug": slug.current,  photo,  expertise },      "modules": modules[]{   _key,  title,  summary,  "lessons": lessons[]->{    _id,    title,    "slug": slug.current,    "durationSeconds": duration,    "freePreview": coalesce(freePreview, false)  } }    }  }
 export type LESSON_QUERY_RESULT = {
   _id: string;
   title: string;
   slug: string;
   videoUrl: string;
-  poster: {
+  thumbnail: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -556,7 +558,7 @@ export type LESSON_QUERY_RESULT = {
         alt?: string;
         _type: "image";
       } | null;
-      expertise: string;
+      expertise: Array<string>;
     };
     modules: Array<{
       _key: string;
@@ -588,13 +590,13 @@ export type INSTRUCTORS_QUERY_RESULT = Array<{
     alt?: string;
     _type: "image";
   } | null;
-  expertise: string;
+  expertise: Array<string>;
   courseCount: number;
 }>;
 
 // Source: ../sanity/lib/queries.ts
 // Variable: INSTRUCTOR_QUERY
-// Query: *[_type == "instructor" && slug.current == $slug][0] {      _id,  name,  "slug": slug.current,  photo,  expertise,    bio,    "courses": *[_type == "course" && instructor._ref == ^._id] | order(title asc) {        _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds),      "instructor": instructor->{ name, "slug": slug.current, photo }    }  }
+// Query: *[_type == "instructor" && slug.current == $slug][0] {      _id,  name,  "slug": slug.current,  photo,  expertise,    bio,    "courses": *[_type == "course" && instructor._ref == ^._id] | order(title asc) {        _id,  title,  "slug": slug.current,  summary,  coverImage,  level,  price,  "popular": coalesce(popular, false),  studentCount,  "category": category->{ title, "slug": slug.current },  "moduleCount": count(modules),  "lessonCount": count(modules[].lessons[]),  "durationSeconds": math::sum(modules[].lessons[]->duration),      "instructor": instructor->{ name, "slug": slug.current, photo }    }  }
 export type INSTRUCTOR_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -607,7 +609,7 @@ export type INSTRUCTOR_QUERY_RESULT = {
     alt?: string;
     _type: "image";
   } | null;
-  expertise: string;
+  expertise: Array<string>;
   bio: BlockContent | null;
   courses: Array<{
     _id: string;
@@ -683,11 +685,11 @@ export type INSTRUCTOR_SLUGS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "course" && defined(slug.current)] | order(title asc) {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds)\n,\n    "instructor": instructor->{ name, "slug": slug.current, photo }\n  }\n': COURSES_QUERY_RESULT;
-    '\n  *[_type == "course" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds)\n,\n    outcomes[]{ _key, icon, title, description },\n    "instructor": instructor->{ \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n },\n    "modules": modules[]{ \n  _key,\n  title,\n  summary,\n  "lessons": lessons[]->{\n    _id,\n    title,\n    "slug": slug.current,\n    durationSeconds,\n    "freePreview": coalesce(freePreview, false)\n  }\n }\n  }\n': COURSE_QUERY_RESULT;
-    '\n  *[_type == "lesson" && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    videoUrl,\n    poster,\n    durationSeconds,\n    "freePreview": coalesce(freePreview, false),\n    studentCount,\n    keyPoints,\n    notes,\n    proTip,\n    resources[]{ _key, type, title, description, url },\n    "course": *[_type == "course" && references(^._id)] | order(_createdAt asc) [0] {\n      _id,\n      title,\n      "slug": slug.current,\n      "instructor": instructor->{ \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n },\n      "modules": modules[]{ \n  _key,\n  title,\n  summary,\n  "lessons": lessons[]->{\n    _id,\n    title,\n    "slug": slug.current,\n    durationSeconds,\n    "freePreview": coalesce(freePreview, false)\n  }\n }\n    }\n  }\n': LESSON_QUERY_RESULT;
+    '\n  *[_type == "course" && defined(slug.current)] | order(title asc) {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->duration)\n,\n    "instructor": instructor->{ name, "slug": slug.current, photo }\n  }\n': COURSES_QUERY_RESULT;
+    '\n  *[_type == "course" && slug.current == $slug][0] {\n    \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->duration)\n,\n    learningOutcomes[]{ _key, icon, title, description },\n    "instructor": instructor->{ \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n },\n    "modules": modules[]{ \n  _key,\n  title,\n  summary,\n  "lessons": lessons[]->{\n    _id,\n    title,\n    "slug": slug.current,\n    "durationSeconds": duration,\n    "freePreview": coalesce(freePreview, false)\n  }\n }\n  }\n': COURSE_QUERY_RESULT;
+    '\n  *[_type == "lesson" && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    videoUrl,\n    thumbnail,\n    "durationSeconds": duration,\n    "freePreview": coalesce(freePreview, false),\n    studentCount,\n    keyPoints,\n    notes,\n    proTip,\n    resources[]{ _key, type, title, description, url },\n    "course": *[_type == "course" && references(^._id)] | order(_createdAt asc) [0] {\n      _id,\n      title,\n      "slug": slug.current,\n      "instructor": instructor->{ \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n },\n      "modules": modules[]{ \n  _key,\n  title,\n  summary,\n  "lessons": lessons[]->{\n    _id,\n    title,\n    "slug": slug.current,\n    "durationSeconds": duration,\n    "freePreview": coalesce(freePreview, false)\n  }\n }\n    }\n  }\n': LESSON_QUERY_RESULT;
     '\n  *[_type == "instructor" && defined(slug.current)] | order(name asc) {\n    \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n,\n    "courseCount": count(*[_type == "course" && instructor._ref == ^._id])\n  }\n': INSTRUCTORS_QUERY_RESULT;
-    '\n  *[_type == "instructor" && slug.current == $slug][0] {\n    \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n,\n    bio,\n    "courses": *[_type == "course" && instructor._ref == ^._id] | order(title asc) {\n      \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds)\n,\n      "instructor": instructor->{ name, "slug": slug.current, photo }\n    }\n  }\n': INSTRUCTOR_QUERY_RESULT;
+    '\n  *[_type == "instructor" && slug.current == $slug][0] {\n    \n  _id,\n  name,\n  "slug": slug.current,\n  photo,\n  expertise\n,\n    bio,\n    "courses": *[_type == "course" && instructor._ref == ^._id] | order(title asc) {\n      \n  _id,\n  title,\n  "slug": slug.current,\n  summary,\n  coverImage,\n  level,\n  price,\n  "popular": coalesce(popular, false),\n  studentCount,\n  "category": category->{ title, "slug": slug.current },\n  "moduleCount": count(modules),\n  "lessonCount": count(modules[].lessons[]),\n  "durationSeconds": math::sum(modules[].lessons[]->duration)\n,\n      "instructor": instructor->{ name, "slug": slug.current, photo }\n    }\n  }\n': INSTRUCTOR_QUERY_RESULT;
     '\n  *[_type == "category" && defined(slug.current)] | order(title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    description,\n    "courseCount": count(*[_type == "course" && category._ref == ^._id])\n  }\n': CATEGORIES_QUERY_RESULT;
     '\n  *[_type == "course" && defined(slug.current)]{ "slug": slug.current }\n': COURSE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "lesson" && defined(slug.current)]{ "slug": slug.current }\n': LESSON_SLUGS_QUERY_RESULT;

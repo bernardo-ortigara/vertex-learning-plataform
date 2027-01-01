@@ -17,7 +17,7 @@ const courseCardFields = /* groq */ `
   "category": category->{ title, "slug": slug.current },
   "moduleCount": count(modules),
   "lessonCount": count(modules[].lessons[]),
-  "durationSeconds": math::sum(modules[].lessons[]->durationSeconds)
+  "durationSeconds": math::sum(modules[].lessons[]->duration)
 `;
 
 const outlineFields = /* groq */ `
@@ -28,7 +28,7 @@ const outlineFields = /* groq */ `
     _id,
     title,
     "slug": slug.current,
-    durationSeconds,
+    "durationSeconds": duration,
     "freePreview": coalesce(freePreview, false)
   }
 `;
@@ -51,7 +51,7 @@ export const COURSES_QUERY = defineQuery(`
 export const COURSE_QUERY = defineQuery(`
   *[_type == "course" && slug.current == $slug][0] {
     ${courseCardFields},
-    outcomes[]{ _key, icon, title, description },
+    learningOutcomes[]{ _key, icon, title, description },
     "instructor": instructor->{ ${instructorFields} },
     "modules": modules[]{ ${outlineFields} }
   }
@@ -63,8 +63,8 @@ export const LESSON_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     videoUrl,
-    poster,
-    durationSeconds,
+    thumbnail,
+    "durationSeconds": duration,
     "freePreview": coalesce(freePreview, false),
     studentCount,
     keyPoints,

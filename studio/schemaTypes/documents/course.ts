@@ -71,14 +71,6 @@ export const course = defineType({
       options: { hotspot: true },
       fields: [altText],
     }),
-    defineField({
-      name: "price",
-      title: "Price in US dollars",
-      type: "number",
-      group: "marketing",
-      description: "Use 0 for a free course.",
-      validation: (rule) => rule.required().min(0).precision(2),
-    }),
     defineField({ name: "popular", type: "boolean", group: "marketing", initialValue: false }),
     defineField({
       name: "studentCount",

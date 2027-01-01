@@ -23,7 +23,8 @@ import { Badge } from "@/components/ui/badge";
 import { CoverArt } from "@/components/ui/cover-art";
 import { Icon } from "@/components/ui/icon";
 import { SanityImage } from "@/components/ui/sanity-image";
-import { formatCount, formatCourseDuration, formatLevel, formatPrice } from "@/lib/format-course";
+import { formatCount, formatCourseDuration, formatLevel } from "@/lib/format-course";
+import { toOutlineModules } from "@/lib/outline-modules";
 import { getCourse, getCourseSlugs } from "@/sanity/lib/data";
 
 export async function generateStaticParams() {
@@ -122,12 +123,8 @@ async function CourseDetails({ slug }: { slug: string }) {
               <CoverArt />
             )}
           </div>
-          <div className="flex flex-col gap-4 px-3 pt-4 pb-3">
-            <p className="text-title-2">
-              <span className="sr-only">Price: </span>
-              {formatPrice(course.price)}
-            </p>
-            {firstLesson && (
+          {firstLesson && (
+            <div className="flex flex-col px-3 pt-4 pb-3">
               <StartCourseLink
                 courseSlug={slug}
                 courseTitle={course.title}
@@ -137,8 +134,8 @@ async function CourseDetails({ slug }: { slug: string }) {
               >
                 Start course
               </StartCourseLink>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -168,18 +165,7 @@ async function CourseDetails({ slug }: { slug: string }) {
           <CourseOutline
             size="responsive"
             defaultOpenModuleId={course.modules[0]?._key}
-            modules={course.modules.map((module) => ({
-              id: module._key,
-              title: module.title,
-              summary: module.summary ?? undefined,
-              lessons: module.lessons.map((lesson) => ({
-                id: lesson._id,
-                href: `/lessons/${lesson.slug}`,
-                title: lesson.title,
-                durationSeconds: lesson.durationSeconds,
-                freePreview: lesson.freePreview,
-              })),
-            }))}
+            modules={toOutlineModules(course.modules)}
           />
         </div>
       </section>

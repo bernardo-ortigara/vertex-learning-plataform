@@ -18,8 +18,6 @@ type CourseCardProps = {
   /** Display text, such as "Beginner". */
   level?: string;
   instructorName?: string;
-  /** Display text, such as "$49". */
-  price?: string;
   popular?: boolean;
   /** Set once the learner has started the course. */
   progress?: { completed: number; total: number };
@@ -39,7 +37,6 @@ export function CourseCard({
   moduleCount,
   level,
   instructorName,
-  price,
   popular = false,
   progress,
   cover,
@@ -88,15 +85,10 @@ export function CourseCard({
           </span>
         </div>
         {progress && <LessonProgress {...progress} />}
-        {(instructorName || price) && (
-          <div className="mt-auto flex items-center justify-between gap-3">
-            {instructorName && (
-              <span className="flex min-w-0 items-center gap-2 text-footnote">
-                <Avatar name={instructorName} size="sm" decorative />
-                <span className="truncate">{instructorName}</span>
-              </span>
-            )}
-            {price && <span className="ml-auto text-label">{price}</span>}
+        {instructorName && (
+          <div className="mt-auto flex items-center gap-2 text-footnote">
+            <Avatar name={instructorName} size="sm" decorative />
+            <span className="min-w-0 truncate">{instructorName}</span>
           </div>
         )}
       </div>

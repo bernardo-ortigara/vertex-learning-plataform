@@ -26,6 +26,8 @@ type CourseCardProps = {
   /** A 16:9 image. A gradient shows without one. */
   cover?: ReactNode;
   gradient?: CoverGradient;
+  /** Use h2 when the cards sit directly under the page title. */
+  headingLevel?: "h2" | "h3";
   className?: string;
 };
 
@@ -42,6 +44,7 @@ export function CourseCard({
   progress,
   cover,
   gradient,
+  headingLevel: Heading = "h3",
   className,
 }: CourseCardProps) {
   return (
@@ -61,11 +64,11 @@ export function CourseCard({
       </div>
       <div className="flex flex-1 flex-col gap-4 px-3 pt-4 pb-3">
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-title-3">
+          <Heading className="text-title-3">
             <Link href={href} className="after:absolute after:inset-0 after:rounded-lg">
               {title}
             </Link>
-          </h3>
+          </Heading>
           <p className="line-clamp-2 text-callout text-secondary">{summary}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-footnote text-secondary">

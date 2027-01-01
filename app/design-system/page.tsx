@@ -321,7 +321,7 @@ export default function DesignSystemPage() {
           {(["default", "touch"] as const).map((size) => (
             <div key={size} className="max-w-89.5">
               <ModuleHeader number={5} title="Data Fetching and Caching" completed={3} total={6} />
-              <LessonRow size={size} href="#" number="5.1" title="Caching a fetch request" durationSeconds={760} />
+              <LessonRow size={size} href="#" number="5.1" title="Caching a fetch request" durationSeconds={760} status="not-started" />
               <LessonRow size={size} href="#" number="5.1" title="Caching a fetch request" durationSeconds={760} status="in-progress" current />
               <LessonRow size={size} href="#" number="5.1" title="Caching a fetch request" durationSeconds={760} status="completed" />
             </div>

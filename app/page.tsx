@@ -1,15 +1,21 @@
 import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
-import { CourseCard } from "@/components/course/course-card";
+import { SanityCourseCard } from "@/components/course/sanity-course-card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Backdrop } from "@/components/ui/backdrop";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SearchField } from "@/components/ui/search-field";
-import { sampleCourses } from "@/lib/sample-courses";
+import { getCourses } from "@/sanity/lib/data";
 
-export default function Home() {
+export default async function Home() {
+  const courses = await getCourses();
+  // Popular courses first. The sort is stable, so the rest stay in title order.
+  const featured = courses
+    .toSorted((a, b) => Number(b.popular) - Number(a.popular))
+    .slice(0, 3);
+
   return (
     <div className="relative isolate flex flex-1 flex-col">
       <Backdrop fade className="absolute inset-x-0 top-0 -z-10 h-180" />
@@ -54,8 +60,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sampleCourses.map(({ slug, ...course }) => (
-              <CourseCard key={slug} href={`/courses/${slug}`} {...course} />
+            {featured.map((course) => (
+              <SanityCourseCard key={course._id} course={course} />
             ))}
           </div>
         </section>

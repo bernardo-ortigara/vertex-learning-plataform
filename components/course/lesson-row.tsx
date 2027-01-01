@@ -1,3 +1,6 @@
+"use client";
+
+import posthog from "posthog-js";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { formatTime } from "@/lib/format-time";
@@ -41,6 +44,15 @@ export function LessonRow({
     <Link
       href={href}
       aria-current={current ? "page" : undefined}
+      onClick={() =>
+        posthog.capture("lesson_opened", {
+          lesson_href: href,
+          lesson_number: number,
+          lesson_title: title,
+          free_preview: freePreview,
+          is_current: current,
+        })
+      }
       className={cn(
         "focus-ring flex items-center gap-3 px-3 text-primary transition-colors duration-150",
         sizes[size],

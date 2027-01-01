@@ -13,13 +13,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CourseOutline } from "@/components/course/course-outline";
+import { StartCourseLink } from "@/components/course/start-course-link";
 import { InstructorCard } from "@/components/course/instructor-card";
 import { OutcomeCard } from "@/components/course/outcome-card";
 import { OutcomeIcon } from "@/components/course/outcome-icon";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Backdrop } from "@/components/ui/backdrop";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
 import { CoverArt } from "@/components/ui/cover-art";
 import { Icon } from "@/components/ui/icon";
 import { SanityImage } from "@/components/ui/sanity-image";
@@ -128,13 +128,15 @@ async function CourseDetails({ slug }: { slug: string }) {
               {formatPrice(course.price)}
             </p>
             {firstLesson && (
-              <ButtonLink
+              <StartCourseLink
+                courseSlug={slug}
+                courseTitle={course.title}
                 href={`/lessons/${firstLesson.slug}`}
                 size="lg"
                 trailingIcon={<Icon icon={ArrowRight} size={18} />}
               >
                 Start course
-              </ButtonLink>
+              </StartCourseLink>
             )}
           </div>
         </div>

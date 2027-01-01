@@ -1,11 +1,9 @@
 import { BookOpen, Layers, Search } from "lucide-react";
 import { Icon } from "../ui/icon";
+import { AccountControls } from "./account-controls";
 import { MobileTabBar } from "./mobile-tab-bar";
 import { MobileTopBar } from "./mobile-top-bar";
 import { NavBar } from "./nav-bar";
-
-// Placeholder until Clerk provides the signed-in learner.
-const userName = "Maya Lindqvist";
 
 type SiteHeaderProps = {
   /** The section this page belongs to. Leave out on the homepage. */
@@ -28,10 +26,14 @@ export function SiteHeader({ current, searchAction }: SiteHeaderProps) {
     <>
       <header className="sticky top-4 z-40 mt-4 px-4">
         <div className="hidden md:block">
-          <NavBar links={[courses, myLearning]} searchAction={searchAction} userName={userName} />
+          <NavBar
+            links={[courses, myLearning]}
+            searchAction={searchAction}
+            account={<AccountControls />}
+          />
         </div>
         <div className="md:hidden">
-          <MobileTopBar userName={userName} />
+          <MobileTopBar account={<AccountControls compact />} />
         </div>
       </header>
       <MobileTabBar

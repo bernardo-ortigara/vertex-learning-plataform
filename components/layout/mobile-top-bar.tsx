@@ -1,12 +1,18 @@
 import { Bell } from "lucide-react";
 import Link from "next/link";
-import { Avatar } from "../ui/avatar";
+import type { ReactNode } from "react";
 import { Glass } from "../ui/glass";
 import { Icon } from "../ui/icon";
 import { IconButton } from "../ui/icon-button";
 import { Logo } from "../ui/logo";
 
-export function MobileTopBar({ userName, className }: { userName: string; className?: string }) {
+type MobileTopBarProps = {
+  /** The avatar, or the sign-in controls when signed out. */
+  account: ReactNode;
+  className?: string;
+};
+
+export function MobileTopBar({ account, className }: MobileTopBarProps) {
   return (
     <Glass
       className={className}
@@ -19,7 +25,7 @@ export function MobileTopBar({ userName, className }: { userName: string; classN
         <IconButton size="lg" aria-label="Notifications">
           <Icon icon={Bell} size={18} />
         </IconButton>
-        <Avatar name={userName} />
+        {account}
       </div>
     </Glass>
   );

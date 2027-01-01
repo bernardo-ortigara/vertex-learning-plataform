@@ -1,7 +1,7 @@
 import { Bell } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Avatar } from "../ui/avatar";
 import { Glass } from "../ui/glass";
 import { Icon } from "../ui/icon";
 import { IconButton } from "../ui/icon-button";
@@ -12,13 +12,14 @@ type NavBarProps = {
   links: Array<{ href: string; label: string; current?: boolean }>;
   /** Leave out on pages with a hero search. */
   searchAction?: string;
-  userName: string;
+  /** The avatar, or the sign-in controls when signed out. */
+  account: ReactNode;
   /** Position it here, for example "sticky top-4 z-40". */
   className?: string;
 };
 
 /** Desktop navigation. Use MobileTopBar and MobileTabBar on small screens. */
-export function NavBar({ links, searchAction, userName, className }: NavBarProps) {
+export function NavBar({ links, searchAction, account, className }: NavBarProps) {
   return (
     <Glass
       className={cn("mx-auto w-full max-w-280", className)}
@@ -53,7 +54,7 @@ export function NavBar({ links, searchAction, userName, className }: NavBarProps
         <IconButton aria-label="Notifications">
           <Icon icon={Bell} size={18} />
         </IconButton>
-        <Avatar name={userName} />
+        {account}
       </div>
     </Glass>
   );
